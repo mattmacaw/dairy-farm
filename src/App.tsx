@@ -32,9 +32,18 @@ export default function App() {
     document.title = name ? `${name}'s Dairy Farm` : 'Dairy Farm';
   }, [name]);
 
+  // Changing tab starts at the top, unless we were sent to a step's recipes.
+  const [recipeStep, setRecipeStep] = useState<number | null>(null);
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [tab]);
+    const target = tab === 'recipes' && recipeStep !== null ? document.getElementById(`step-${recipeStep}`) : null;
+    if (target) target.scrollIntoView({ block: 'start' });
+    else window.scrollTo({ top: 0 });
+  }, [tab, recipeStep]);
+
+  const goTo = (next: Tab) => {
+    setRecipeStep(null);
+    setTab(next);
+  };
 
   const clearToast = useCallback(() => setToast(null), []);
   const closeSheet = useCallback(() => setSheet(null), []);
@@ -100,6 +109,10 @@ export default function App() {
           hop={hop}
           onDose={() => setSheet({ kind: 'dose' })}
           onReaction={() => setSheet({ kind: 'reaction' })}
+          onRecipes={() => {
+            setRecipeStep(state.position.step);
+            setTab('recipes');
+          }}
           onUp={() => setSheet({ kind: 'move', to: nextPosition(state.ladder, state.position), dir: 'up' })}
           onBack={() =>
             setSheet({
@@ -146,7 +159,7 @@ export default function App() {
           ).map(([id, label, Icon]) => (
             <button
               key={id}
-              onClick={() => setTab(id)}
+              onClick={() => goTo(id)}
               className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-[0.7rem] font-semibold transition ${
                 tab === id ? 'bg-lilac text-violet-dark' : 'text-muted'
               }`}

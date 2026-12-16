@@ -1,4 +1,5 @@
-import { Check, ChevronsUp, Cookie, HeartPulse, Sparkles, Undo2 } from 'lucide-react';
+import { BookOpen, Check, ChevronRight, ChevronsUp, Cookie, HeartPulse, Sparkles, Undo2 } from 'lucide-react';
+import { RECIPES } from '../lib/recipes';
 import {
   type AppState,
   daysOnDose,
@@ -16,6 +17,7 @@ export function Today({
   hop,
   onDose,
   onReaction,
+  onRecipes,
   onUp,
   onBack,
 }: {
@@ -23,6 +25,7 @@ export function Today({
   hop: boolean;
   onDose: () => void;
   onReaction: () => void;
+  onRecipes: () => void;
   onUp: () => void;
   onBack: () => void;
 }) {
@@ -40,6 +43,7 @@ export function Today({
       : `Move up to ${state.ladder[next.step]?.doses[next.dose]}`
     : 'Finish the ladder';
   const canGoBack = state.position.step > 0 || state.position.dose > 0;
+  const stepRecipes = RECIPES.filter((r) => r.step === state.position.step).length;
 
   return (
     <div className="space-y-4">
@@ -102,6 +106,16 @@ export function Today({
             )}
             <button className="btn btn-outline mt-3 w-full" onClick={onReaction}>
               <HeartPulse size={18} /> Any reactions?
+            </button>
+            <button className="mt-4 flex w-full items-center gap-3 border-t border-lilac pt-4 text-left" onClick={onRecipes}>
+              <span className="icon-circle !h-9 !w-9"><BookOpen size={17} /></span>
+              <span className="flex-1">
+                <span className="block text-sm font-semibold">
+                  {stepRecipes} {step.food.toLowerCase()} {stepRecipes === 1 ? 'recipe' : 'recipes'}
+                </span>
+                <span className="block text-xs text-muted">See what to make for Step {state.position.step + 1}</span>
+              </span>
+              <ChevronRight size={18} className="text-violet" />
             </button>
           </section>
 
