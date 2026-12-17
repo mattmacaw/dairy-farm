@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Share, SquarePlus } from 'lucide-react';
 import type { Profile } from '../lib/ladder';
 import { CowHead } from '../components/Cow';
+import { CHILD_NAME } from '../lib/child';
 
 export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
   const [page, setPage] = useState(0);
-  const [name, setName] = useState('');
   const [minDays, setMinDays] = useState(3);
   const [dietitianName, setDietitianName] = useState('');
   const [dietitianPhone, setDietitianPhone] = useState('');
-  const child = name.trim() || 'your little one';
+  const child = CHILD_NAME;
 
   const next = () => setPage((p) => p + 1);
   const back = () => setPage((p) => p - 1);
@@ -17,7 +17,7 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.5rem+env(safe-area-inset-top))]">
       <div className="mb-6 flex items-center gap-1.5" aria-hidden="true">
-        {[0, 1, 2, 3].map((i) => (
+        {[0, 1, 2].map((i) => (
           <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= page ? 'bg-violet' : 'bg-mist/60'}`} />
         ))}
       </div>
@@ -28,7 +28,7 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
             <CowHead size={150} className="animate-bob" />
             <span className="eyebrow mt-4">Made with love, one rung at a time</span>
             <h1 className="mt-5 font-serif text-[2.8rem] leading-[1.02]">
-              Welcome to the <span className="accent">dairy</span> farm.
+              Welcome to {CHILD_NAME}'s <span className="accent">Dairy</span> Farm
             </h1>
             <p className="mt-4 text-muted">
               A little helper for your milk ladder journey. Track each step, note how things went, and keep your
@@ -42,41 +42,6 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
       )}
 
       {page === 1 && (
-        <form
-          className="flex flex-1 flex-col"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (name.trim()) next();
-          }}
-        >
-          <div className="card flex-1 p-6">
-            <h1 className="font-serif text-[2.4rem] leading-[1.05]">
-              Who's climbing the <span className="accent">ladder</span>?
-            </h1>
-            <p className="mt-3 text-muted">Her name will appear around the farm.</p>
-            <label className="label mt-6" htmlFor="name">
-              First name
-            </label>
-            <input
-              id="name"
-              className="field"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              autoComplete="off"
-              autoFocus
-              placeholder="Name"
-            />
-            {name.trim() && (
-              <p className="mt-6 text-center font-serif text-3xl">
-                {name.trim()}'s <span className="accent">Dairy</span> Farm
-              </p>
-            )}
-          </div>
-          <Nav onBack={back} nextDisabled={!name.trim()} submit />
-        </form>
-      )}
-
-      {page === 2 && (
         <div className="flex flex-1 flex-col">
           <div className="card flex-1 p-6">
             <h1 className="font-serif text-[2.4rem] leading-[1.05]">
@@ -114,7 +79,7 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
         </div>
       )}
 
-      {page === 3 && (
+      {page === 2 && (
         <div className="flex flex-1 flex-col">
           <div className="card flex-1 p-6">
             <h1 className="font-serif text-[2.4rem] leading-[1.05]">
@@ -149,7 +114,7 @@ export function Setup({ onDone }: { onDone: (p: Profile) => void }) {
             <button
               className="btn btn-primary flex-1"
               onClick={() =>
-                onDone({ name: name.trim(), minDays, dietitianName: dietitianName.trim(), dietitianPhone: dietitianPhone.trim() })
+                onDone({ name: CHILD_NAME, minDays, dietitianName: dietitianName.trim(), dietitianPhone: dietitianPhone.trim() })
               }
             >
               Open the farm <ArrowRight size={18} />

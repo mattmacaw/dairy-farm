@@ -34,7 +34,6 @@ export function Settings({
 
       <section className="card space-y-4 p-5">
         <h2 className="font-semibold">About {profile.name}</h2>
-        <Field label="Name" value={profile.name} onChange={(name) => name.trim() && onProfile({ ...profile, name })} />
         <div>
           <span className="label">Days on each dose before the nudge</span>
           <input
